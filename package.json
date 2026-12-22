@@ -1,0 +1,55 @@
+{
+  "name": "@open-patterns/opf-cli",
+  "version": "0.5.0",
+  "description": "One command for Open Pattern Format (OPF) garment patterns: verify documents, convert from and to DXF, and draw them as SVG",
+  "type": "module",
+  "bin": {
+    "opf": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && vitest run",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "keywords": [
+    "opf",
+    "open-pattern-format",
+    "cli",
+    "dxf",
+    "svg",
+    "sewing-pattern",
+    "garment",
+    "pattern-making"
+  ],
+  "author": "Kristian Sons",
+  "license": "Apache-2.0",
+  "homepage": "https://open-patterns.org/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/open-patterns-org/opf-cli.git"
+  },
+  "bugs": "https://github.com/open-patterns-org/opf-cli/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@open-patterns/dxf2opf": "^0.5.0",
+    "@open-patterns/opf": "^0.5.0",
+    "@open-patterns/opf2dxf": "^0.5.0",
+    "@open-patterns/opf2svg": "^0.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.13",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
