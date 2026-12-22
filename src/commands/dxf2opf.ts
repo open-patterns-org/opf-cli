@@ -1,10 +1,21 @@
 import { convertDxf } from '@open-patterns/dxf2opf';
 import { validate } from '@open-patterns/opf/validate';
-import { message, parse, positiveNumber, readInput, report, UsageError, write, type Command } from '../command.js';
+import {
+  parse,
+  positiveNumber,
+  readInput,
+  report,
+  reportInvalid,
+  UsageError,
+  write,
+  type Command,
+} from '../command.js';
 
 export const dxf2opf: Command = {
   summary: 'Convert an ASTM/AAMA DXF pattern to an OPF document',
-  usage: `Usage: opf dxf2opf [file.dxf] [options]
+  usage: `Usage: opf dxf2opf <file.dxf | -> [options]
+
+Writes an OPF document. Reports on standard error what was assumed, repaired or left out.
 
 Options:
   -o, --output <file>     Write the document to a file instead of standard output
@@ -12,7 +23,12 @@ Options:
       --scale <factor>    Multiply all coordinates, e.g. 10 for centimetres labelled METRIC
       --base-size <size>  Base size, in place of what the file states
       --pretty            Indent the JSON
+      --json              Write messages as JSON, one object per line
   -q, --quiet             Do not print warnings
+
+Examples:
+  opf dxf2opf pattern.dxf -o pattern.opf.json
+  opf dxf2opf - < pattern.dxf | opf opf2svg - -o pattern.svg
 `,
   async run(args) {
     const { values, positionals } = parse(args, {
@@ -21,6 +37,7 @@ Options:
       scale: { type: 'string' },
       'base-size': { type: 'string' },
       pretty: { type: 'boolean' },
+      json: { type: 'boolean' },
       quiet: { type: 'boolean', short: 'q' },
     });
     const { unit } = values;
@@ -34,8 +51,7 @@ Options:
 
     const { valid, errors } = validate(document);
     if (!valid) {
-      for (const e of errors) message('error', e);
-      message('error', 'the result is not a valid OPF document; please report this as a bug in dxf2opf');
+      reportInvalid(errors, 'the result is not a valid OPF document; please report this as a bug in dxf2opf');
       return 1;
     }
     write(values.output, JSON.stringify(document, null, values.pretty ? 2 : undefined) + '\n');
