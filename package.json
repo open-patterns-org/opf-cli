@@ -1,13 +1,14 @@
 {
   "name": "@open-patterns/opf-cli",
-  "version": "0.5.0",
-  "description": "One command for Open Pattern Format (OPF) garment patterns: verify documents, convert from and to DXF, and draw them as SVG",
+  "version": "0.5.1",
+  "description": "One command for Open Pattern Format (OPF) garment patterns: verify documents, convert from and to DXF, and draw them as SVG or as an image",
   "type": "module",
   "bin": {
     "opf": "dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "fonts"
   ],
   "engines": {
     "node": ">=20"
@@ -42,7 +43,7 @@
   },
   "dependencies": {
     "@open-patterns/dxf2opf": "^0.5.1",
-    "@open-patterns/opf": "^0.5.0",
+    "@open-patterns/opf": "^0.5.1",
     "@open-patterns/opf2dxf": "^0.5.0",
     "@open-patterns/opf2svg": "^0.5.0"
   },
@@ -51,5 +52,8 @@
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.6"
   }
 }

@@ -9,17 +9,20 @@
 import { readFileSync } from 'node:fs';
 import { report, UsageError, useJson, type Command } from './command.js';
 import { dxf2opf } from './commands/dxf2opf.js';
+import { image } from './commands/image.js';
+import { info } from './commands/info.js';
 import { opf2dxf } from './commands/opf2dxf.js';
 import { opf2svg } from './commands/opf2svg.js';
+import { schema } from './commands/schema.js';
 import { verify } from './commands/verify.js';
 
-const commands = new Map<string, Command>(Object.entries({ verify, dxf2opf, opf2dxf, opf2svg }));
+const commands = new Map<string, Command>(Object.entries({ verify, info, dxf2opf, opf2dxf, opf2svg, image, schema }));
 
 const exitCodes = `
 Exit codes: 0 success, 1 the input cannot be used or is not valid, 2 wrong usage
 `;
 
-const overview = `Usage: opf <command> <file | -> [options]
+const overview = `Usage: opf <command> [file | -] [options]
 
 Commands:
 ${[...commands].map(([name, { summary }]) => `  ${name.padEnd(9)}${summary}`).join('\n')}
@@ -28,10 +31,13 @@ ${[...commands].map(([name, { summary }]) => `  ${name.padEnd(9)}${summary}`).jo
   opf --version         Show the version
 
 A file named - is standard input. Results go to standard output or the file of -o, messages to
-standard error. With --json, messages and the results of verify are JSON, one object per line.
+standard error. With --json, messages and the results of verify and info are JSON, one object
+per line.
 
 Examples:
   opf verify pattern.opf.json
+  opf info pattern.opf.json
+  opf image pattern.opf.json --base -o pattern.png
   opf dxf2opf pattern.dxf | opf opf2svg - -o pattern.svg
 ${exitCodes}`;
 

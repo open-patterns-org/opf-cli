@@ -5,13 +5,13 @@ import { describe, expect, it } from 'vitest';
 import { run, teeDxf, teeOpf, temporaryFolder } from './helpers.js';
 
 const dir = temporaryFolder();
-const commands = ['verify', 'dxf2opf', 'opf2dxf', 'opf2svg'];
+const commands = ['verify', 'info', 'dxf2opf', 'opf2dxf', 'opf2svg', 'image'];
 
 describe('opf', () => {
   it('shows help and the version', () => {
     const { status, stdout } = run(['--help']);
     expect(status).toBe(0);
-    for (const c of commands) {
+    for (const c of [...commands, 'schema']) {
       expect(stdout).toContain(`  ${c} `);
       const help = run([c, '--help']);
       expect(help).toMatchObject({ status: 0, stderr: '' });
