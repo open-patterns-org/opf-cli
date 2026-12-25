@@ -99,4 +99,4 @@ The conversions are in the separate packages; this one only has the command line
 
 [Apache 2.0](LICENSE). Copyright PixaScale GmbH. The font Inter in `fonts/` is under the [SIL Open Font License](fonts/LICENSE).
 
-opf-cli is part of [Open Patterns](https://open-patterns.org/), with the [specification](https://github.com/open-patterns-org/open-pattern-format), [`@open-patterns/opf`](https://www.npmjs.com/package/@open-patterns/opf), [dxf2opf](https://github.com/open-patterns-org/dxf2opf), [opf2dxf](https://github.com/open-patterns-org/opf2dxf) and [opf2svg](https://github.com/open-patterns-org/opf2svg).
+opf-cli is part of [Open Patterns](https://open-patterns.org/), with the [specification](https://github.com/open-patterns-org/open-pattern-format), [`@open-patterns/opf`](https://www.npmjs.com/package/@open-patterns/opf), [dxf2opf](https://github.com/open-patterns-org/dxf2opf), [opf2dxf](https://github.com/open-patterns-org/opf2dxf), [opf2svg](https://github.com/open-patterns-org/opf2svg) and [opf-react](https://github.com/open-patterns-org/opf-react).
